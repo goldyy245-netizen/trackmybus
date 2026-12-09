@@ -1,0 +1,72 @@
+let buses = [];
+
+// Add a new bus
+function addBus() {
+    const number = document.getElementById("number").value.trim();
+    const from = document.getElementById("from").value.trim();
+    const to = document.getElementById("to").value.trim();
+    const time = document.getElementById("time").value;
+
+    if (!number || !from || !to || !time) {
+        alert("Please enter all bus details!");
+        return;
+    }
+
+    const bus = { number, from, to, time };
+
+    buses.push(bus);
+
+    displayBuses();
+
+    alert("Bus added successfully!");
+
+    document.getElementById("number").value = "";
+    document.getElementById("from").value = "";
+    document.getElementById("to").value = "";
+    document.getElementById("time").value = "";
+}
+
+// Display buses
+function displayBuses(busList = buses) {
+    const results = document.getElementById("results");
+
+    results.innerHTML = "";
+
+    if (busList.length === 0) {
+        results.textContent = "No buses found!";
+        return;
+    }
+
+    busList.forEach(bus => {
+        const card = document.createElement("div");
+        card.className = "bus";
+
+        const heading = document.createElement("h3");
+        heading.textContent = bus.number;
+
+        const route = document.createElement("p");
+        route.textContent = From: ${bus.from} → To: ${bus.to};
+
+        const departure = document.createElement("p");
+        departure.textContent = Departure: ${bus.time};
+
+        card.append(heading, route, departure);
+        results.appendChild(card);
+    });
+}
+
+// Search buses
+function searchBus() {
+    const value = document
+        .getElementById("search")
+        .value.trim()
+        .toLowerCase();
+
+    const filtered = buses.filter(bus =>
+        bus.number.toLowerCase().includes(value) ||
+        bus.from.toLowerCase().includes(value) ||
+        bus.to.toLowerCase().includes(value)
+    );
+
+    displayBuses(filtered);
+}
